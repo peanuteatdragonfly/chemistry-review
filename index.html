@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>微观笔记 · 普通化学期末复习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#193e39;font:16px/1.75 system-ui,sans-serif;overflow-wrap:anywhere}main,header,nav{width:min(960px,92%);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:19px 0;font-weight:bold}small,footer{color:#59736e;font-size:13px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #dae5de;padding:10px 15px;border-radius:13px;cursor:pointer}button:hover{border-color:#248576}nav{position:sticky;top:0;background:#f5f7f3;z-index:2;padding:8px 0}nav button{flex:1;font-size:15px;padding:8px 0;background:transparent;border:0}button.active,.go{background:#125c52;color:white}section,article,details{background:white;padding:20px;border-radius:20px;border:1px solid #dfe8e2;margin:13px 0}section{background:#124e46;color:#fff;position:relative;overflow:hidden;padding:clamp(20px,4vw,40px)}section>*{position:relative}svg{position:absolute;right:-25px;top:-18px;width:min(45%,325px);opacity:.8}section small{color:#c4ebdd;letter-spacing:2px}section button{position:relative}section button{background:#daf59a;border:none;color:#153d32;font-weight:bold}h1,h2,h3,p{margin:8px 0 14px}h1{font-size:clamp(26px,5vw,42px);letter-spacing:1px}h2{font-size:21px;margin-top:24px}h3{font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}.card{text-align:left;padding:18px;border-radius:18px}.num{font:bold 14px monospace;color:#247367;background:#e2f2e9;padding:6px;border-radius:8px}progress{width:100%;height:7px;accent-color:#218e76}summary{cursor:pointer;font-weight:bold}details b,.formula{display:block;background:#ecf6f0;border-radius:12px;padding:13px;margin-top:14px;color:#105c4e;font:600 17px/1.65 Georgia,serif;white-space:pre-wrap}input,select,.opt{width:100%;margin:5px 0;text-align:left}.right{background:#d6f3d9;border-color:#58ab72}.bad{background:#ffe5dc;color:#9c3924}.note{border-left:3px solid #92c95f;padding:0 12px;margin:16px 0}footer{text-align:center;margin:36px 0 60px}button:disabled{opacity:1;cursor:default}a{color:inherit}
+</style></head><body>
+<header><span>⚗　微观笔记</span><small>普通化学　/　期末复习</small></header><nav id="bar"></nav><main id="app"></main>
+<script>
+const chapters=[],qs=[],pages=['第 1 章','第 2 章','第 3 章','第 4 章','第 5 章 · p.91–100','第 6 章 · p.106–114','第 7 章 · p.123–145','第 8 章 · p.158–172','第 9 章 · p.207–217','第 10 章 · p.235–259','第 11 章 · p.280–292，配位平衡见 p.114–117']
+documentData().trim().split('\n').forEach(l=>{let [t,f,n,q,a,b,c,e]=l.split('|');if(t.startsWith('#'))chapters.push({t:t.slice(1),f,ids:[]});else{chapters[chapters.length-1].ids.push(qs.length);qs.push({t,f,n,q,a,b,c,e,ch:chapters.length-1})}})
+function documentData(){return `
+#气体与液体|状态方程 · 混合气体
+理想气体|pV = nRT|用绝对温度。压强用 kPa、体积用 L 时，R 取 8.314。题给质量先用 n=m/M。|300 K、100 kPa 下，0.20 mol 理想气体占多少升？|4.99|2.49|49.9|V=0.20×8.314×300÷100≈4.99 L。
+分压定律|pᵢ = xᵢp总 = nᵢRT/V|同温同容下，各气体单独占据整个容器时的压强就是分压。摩尔分数用物质的量计算。|2 mol N₂ 与 1 mol O₂ 混合，总压 90 kPa，氧气分压为多少？|30 kPa|60 kPa|45 kPa|氧气占总物质的量的 1/3，所以分压为 90÷3。
+排水集气|p干 = p总 − p水|气体与水达到平衡且内外液面相平时，用大气压减去该温度的饱和水蒸气压。|总压 101.3 kPa，水蒸气分压 3.2 kPa，干气压为多少？|98.1 kPa|104.5 kPa|101.3 kPa|水蒸气也贡献了总压，先扣除再代入状态方程。
+#溶液|浓度 · 依数性 · 胶团
+浓度换算|c = n/V液　b = n/m剂|c 用溶液体积 L，b 用溶剂质量 kg。质量分数则用溶质质量除以溶液总质量。|18 g 葡萄糖（M=180 g/mol）溶于 200 g 水，b 为多少 mol/kg？|0.50|0.46|0.10|n=18/180=0.10 mol。水为 0.200 kg，故 b=0.50。
+凝固与沸腾|ΔT凝 = iKf b　ΔT沸 = iKb b|难挥发溶质的稀溶液，凝固点减去降低值，沸点加上升高值。完全解离时 i 近似取粒子数。|水的 Kf=1.86 K·kg/mol，0.10 mol/kg CaCl₂ 完全解离，凝固点约为多少？|−0.558 ℃|−0.186 ℃|0.558 ℃|CaCl₂ 生成三个离子。0−3×1.86×0.10=−0.558 ℃。
+蒸气压与渗透压|p = x剂 p*　Π = icRT|前式用于理想溶液中溶剂的分压，后式用于稀溶液。同温比较渗透压时比较 ic。|同温、等物质的量浓度，按完全解离处理，哪种稀溶液渗透压最大？|Na₂SO₄|NaCl|蔗糖|三种溶质每个化学式单位对应的粒子数依次为 3、2、1。
+胶团书写|{[AgI]ₘ·nI⁻·(n−x)K⁺}ˣ⁻·xK⁺|KI 过量时，先写胶核，再写吸附的 I⁻、紧密层反离子、扩散层反离子。胶粒带电，整个胶团电中性。|用过量 AgNO₃ 与 KI 制 AgI 溶胶，胶粒吸附什么而带正电？|Ag⁺|NO₃⁻|I⁻|过量且与胶核有共同组成的离子是 Ag⁺，NO₃⁻ 是反离子。
+#化学热力学|状态函数 · 盖斯定律 · 自发性
+内能与焓|ΔU = Q + W　H = U + pV|沿用课件符号，体系吸热、环境对体系做功为正。只有体积功时，恒容热等于 ΔU，恒压热等于 ΔH。|体系吸热 80 J，同时对外做功 30 J，ΔU 为多少？|50 J|110 J|−50 J|对外做功 W=−30 J，内能变化为 80−30。
+盖斯定律|ΔᵣH° = ΣνΔfH°(产物) − ΣνΔfH°(反应物)|焓是状态函数。方程反写变号，系数倍乘时焓变同时倍乘。|A→B 放热 30 kJ，B→C 吸热 10 kJ，A→C 的焓变为多少？|−20 kJ|−40 kJ|20 kJ|两步相加消掉 B，得到 −30+10=−20 kJ。
+熵与自由能|ΔG = ΔH − TΔS（恒温）|熵反映微观状态的分散程度。恒温恒压仅做体积功时，ΔG＜0 正向自发，等于零平衡。|300 K，ΔH=20 kJ/mol，ΔS=80 J/(mol·K)，ΔG 为多少 kJ/mol？|−4|44|−23980|先将 80 J 换为 0.080 kJ，再算 20−300×0.080=−4。
+温度分界|T临界 = ΔH/ΔS|在焓变和熵变近似不随温度改变时，先令 ΔG=0 求正温度分界，再代入一侧判断。|ΔH=−40 kJ/mol、ΔS=−100 J/(mol·K)，何时正向自发？|T＜400 K|T＞400 K|任意温度|ΔG=−40+0.100T，令其小于零，解得 T＜400 K。
+#化学反应的限度|平衡常数 · 反应商 · 转化率
+标准平衡常数|K° = Π aᵢ,平衡^νᵢ|产物指数取正，反应物取负。理想气体用 pᵢ/p°，纯固体和纯液体活度取 1。|CaCO₃(s) ⇌ CaO(s) + CO₂(g)，K° 等于哪项（平衡时）？|p(CO₂)/p°|p°/p(CO₂)|p(CO₂)²/p°²|两种纯固体均省略，CO₂ 的系数为 1。
+多重平衡|反写取倒数，相加相乘，倍乘取幂|先按照目标式变换原方程，再对每个 K 做同样顺序的变换。|A⇌B 的 K=4，B⇌C 的 K=3，C⇌A 的 K 是多少？|1/12|12|3/4|正向串联得到 4×3=12，目标反向，取倒数。
+反应方向|ΔᵣG = RT ln(Q/K°)|Q 用当前活度。Q＜K° 正向，Q＞K° 逆向。标准反应自由能 ΔᵣG°=−RT ln K°。|K°=5，当前 Q=10，反应向哪边进行？|逆向|正向|已平衡|Q/K°=2，ln 2 为正，所以正向 ΔᵣG＞0。
+转化率|α = (n₀−n平)/n₀|用起始、变化、平衡三行列式。气体总量变化时要用新的总量计算摩尔分数。|1 mol A 起始无 B，A(g)⇌2B(g)，平衡有 0.6 mol B，A 转化率为多少？|30%|60%|70%|每消耗 1 mol A 生成 2 mol B，消耗量为 0.6÷2=0.3 mol。
+#酸碱电离平衡|弱酸弱碱 · 同离子 · 缓冲
+弱酸近似|[H⁺] ≈ √(Ka c)|一元弱酸，忽略水的电离。先列 Ka=x²/(c−x)，若 x/c 超过约 5%，改解二次方程。以下浓度按 mol/L。|0.10 mol/L 一元弱酸，Ka=10⁻⁵，pH 约为多少？|3|5|1|Ka c=10⁻⁶，开方得 10⁻³，负对数为 3。电离度约 1%。
+弱碱近似|[OH⁻] ≈ √(Kb c)|先求 pOH，再用 pH=pKw−pOH。25 ℃ 时 pKw 约为 14。|25 ℃，0.010 mol/L 弱碱，Kb=10⁻⁶，pH 约为多少？|10|4|8|[OH⁻]≈10⁻⁴，pOH=4，pH=14−4=10。
+同离子效应|Ka(HA) Kb(A⁻) = Kw|共轭酸碱对相差一个质子。向弱酸加入其可溶性盐，A⁻ 增多使电离平衡左移。|向醋酸中加少量固体醋酸钠，忽略体积变化，结果如何？|pH 升高|Ka 降低|电离度增大|醋酸根抑制醋酸电离，氢离子减少。恒温时 Ka 不变。
+缓冲液计算|pH ≈ pKa + lg(n碱/n酸)|先让加入的强酸碱定量反应，再用剩余的共轭碱和弱酸算比值。任一耗尽就不能继续套用。|HA 和 A⁻ 各 10 mmol，加入 2 mmol HCl，pKa=4.76，pH 约为多少？|4.58|4.94|4.76|H⁺ 消耗 A⁻，生成 HA。新比值为 8/12，4.76+lg(8/12)≈4.58。
+#沉淀溶解平衡|溶度积 · 离子积 · 分步沉淀
+溶解度|CaF₂ 的 Ksp ≈ s(2s)² = 4s³|纯水中忽略副反应，先按系数写离子浓度，再按系数作指数。s 为摩尔溶解度。|CaF₂ 的 Ksp=4×10⁻¹²，s 约为多少 mol/L？|10⁻⁴|10⁻⁶|2×10⁻⁴|s³=Ksp/4=10⁻¹²，开三次方。
+沉淀判断|Qsp ＞ Ksp 时析出沉淀|先按混合后的总体积计算各离子浓度，再求离子积。相等时恰好饱和。|等体积混合两种 10⁻⁴ mol/L 的 AgNO₃ 和 NaCl 溶液，反应前 Qsp 是多少？|2.5×10⁻⁹|10⁻⁸|5×10⁻⁹|浓度各减半，(5×10⁻⁵)²=2.5×10⁻⁹，大于 AgCl 的 Ksp 约 1.8×10⁻¹⁰。
+同离子与溶解|AgCl 的 s ≈ Ksp/[Cl⁻]外加|外加氯离子远多于溶解贡献且忽略络合时，用固定的氯离子浓度。|Ksp=1.8×10⁻¹⁰，在 0.010 mol/L NaCl 中 s 约为多少 mol/L？|1.8×10⁻⁸|1.8×10⁻¹²|1.34×10⁻⁵|用 Ksp 除以 0.010。直接开平方适用于忽略副反应的纯水情况。
+分步沉淀|[Ag⁺]临界 = Ksp/[X⁻]|比较开始沉淀所需的沉淀剂浓度。判断能否分离，再算第二种刚析出时第一种的残余浓度。|I⁻、Cl⁻ 均为 0.01 mol/L，Ksp 分别约 10⁻¹⁶、10⁻¹⁰，滴加 Ag⁺ 先析出什么？|AgI|AgCl|同时|AgI 需 10⁻¹⁴，AgCl 需 10⁻⁸ mol/L 的 Ag⁺。后者刚析出时 I⁻ 仅约 10⁻⁸ mol/L。
+#电化学基础|原电池 · 能斯特方程 · 电动势
+氧化还原|失电子被氧化，得电子被还原|还原剂自身氧化，氧化剂自身还原。配平时两边得失电子总数必须相等。|酸性条件下 MnO₄⁻ 变成 Mn²⁺，每个 Mn 得几个电子？|5|7|2|Mn 从 +7 降到 +2。半反应为 MnO₄⁻+8H⁺+5e⁻→Mn²⁺+4H₂O。
+电池符号|Zn│Zn²⁺ ‖ Cu²⁺│Cu|自发原电池左负右正，单竖线表示相界，双竖线表示盐桥。无导电固体时可加铂电极。|上述锌铜电池放电时，外电路电子流向为？|锌到铜|铜到锌|经过盐桥|锌负极发生氧化，释放电子。盐桥传递离子以维持电中性。
+电动势|E° = φ°正 − φ°负|两极均查还原电势。电势是强度性质，配平时不能乘化学计量数。|Cu²⁺/Cu 为 0.34 V，Zn²⁺/Zn 为 −0.76 V，标准锌铜电池电动势为多少？|1.10 V|−0.42 V|2.20 V|较大的为正极。0.34−(−0.76)=1.10 V。
+能斯特方程|E = E° − (0.05916 V/z) lg Q|298.15 K 用常用对数，z 为配平后转移的电子数。单电极按还原半反应写 Q。|298 K，Cu²⁺ 活度为 0.01，φ°=0.34 V，铜电极电势约为多少？|0.281 V|0.399 V|0.222 V|Cu²⁺+2e⁻→Cu，Q=1/0.01=100。0.34−0.05916×2/2≈0.281。
+电势的应用|ΔᵣG° = −zFE°　ln K° = zFE°/RT|F≈96485 C/mol。用伏特计算得到 J/mol。实际方向看实际 E，E＞0 时正向自发。|298 K，z=2，E°=0.11832 V，K° 约为多少？|10⁴|10²|10⁻⁴|lg K°=2×0.11832/0.05916=4，再取 10 的四次方。
+#化学反应速率|速率方程 · 一级反应 · 活化能
+反应级数|v = k[A]ᵐ[B]ⁿ|固定其余浓度，用两组初速求指数。总级数为 m+n，非基元反应不能直接照抄方程系数。|仅将 A 浓度加倍，初速变成 4 倍。A 的级数是多少？|2|4|1|2ᵐ=4，所以 m=2。
+一级反应|ln(c₀/c) = kt　t½ = ln2/k|k 的单位是时间的倒数。一级反应每经过一个半衰期，剩余浓度再减半。|一级反应半衰期为 10 min，反应掉 87.5% 需多久？|30 min|20 min|40 min|剩余 12.5%=1/8=(1/2)³，经过三个半衰期。
+过渡态理论|反应物 → 过渡态 → 产物|过渡态对应反应路径上的能垒顶端。催化剂提供新路径，同时加快正逆反应，恒温下不改变平衡常数。|加入催化剂后，哪一项保持不变？|同温下的 K°|达到平衡所需时间|反应路径|平衡常数由标准反应自由能决定，与反应路径无关。
+阿累尼乌斯公式|ln(k₂/k₁) = (Ea/R)(1/T₁−1/T₂)|由 k=A exp(−Ea/RT) 取对数相减。Ea 用 J/mol，T 用 K。|ln k 对 1/T 作图，斜率为 −6000 K，Ea 约多少？|49.9 kJ/mol|6.0 kJ/mol|−49.9 kJ/mol|斜率为 −Ea/R，所以 Ea=6000×8.314 J/mol。
+#原子结构|角分布 · 量子数 · 电子排布
+波函数角分布|s 球形，p 双瓣，d 多为四瓣|波函数两瓣的正负号表示相位。概率密度看波函数模平方。p_z 沿 z 轴分布，xy 平面是节面。|p_z 轨道在 xy 平面上的概率密度为？|零|最大|随相位正负变化|该平面上角度部分为零，平方后仍为零。
+四个量子数|n≥1，l=0…n−1，mₗ=−l…l，mₛ=±½|n 定电子层，l 定亚层，mₗ 标记轨道取向，mₛ 表示自旋投影。s、p、d、f 对应 l=0、1、2、3。|哪组 (n,l,mₗ,mₛ) 合法？|(3,2,−2,½)|(2,2,0,½)|(3,1,2,½)|第二组 l 必须小于 2，第三组 mₗ 不能超过 1。
+亚层容量|轨道数 = 2l+1|泡利原理要求同一轨道最多两个自旋相反的电子。同能轨道按洪特规则先平行单占。|3d 亚层最多容纳几个电子？|10|6|14|d 对应 l=2，有 5 个轨道，共可容纳 10 个电子。
+核外电子排布|Fe：[Ar] 3d⁶ 4s²|写阳离子先从中性基态出发，过渡金属通常先失去最外层 ns 电子。注意 Cr、Cu 的基态特例。|自由 Fe³⁺ 基态有几个未成对电子？|5|3|1|先去掉两个 4s，再去掉一个 3d，剩下 3d⁵，五个轨道各单占。
+#分子结构|价键 · 空间构型 · 分子轨道
+价键理论|单键 1σ，双键 1σ+1π|沿核间轴头碰头重叠形成 σ 键，平行轨道侧向重叠形成 π 键。三键中有两个 π 键。|乙烯 C₂H₄ 中有几个 σ 键？|5|4|6|四个 C–H 各一个，C=C 中另有一个 σ 键。
+价层电子对互斥|电子域数 = σ 键数 + 中心孤对数|多重键算一个域。先排电子域，再忽略孤对看分子形状。孤对排斥通常更强。|NH₃ 有三个键和一对孤电子，分子构型是？|三角锥形|正四面体形|平面三角形|四个电子域按四面体方向分布，只看原子位置得到三角锥形。
+杂化轨道|2、3、4 域常对应 sp、sp²、sp³|主族简单分子中，理想夹角分别为 180°、120°、109.5°。孤对会改变实际键角。|BF₃ 中 B 的杂化方式是？|sp²|sp³|sp|中心硼有三个 σ 键，无孤对，呈平面三角形。
+分子轨道|键级 = (成键电子数−反键电子数)/2|先按能量填电子，再看未成对电子判断磁性。只要有未成对电子，就有顺磁性。|O₂ 基态的键级与磁性为？|2，顺磁|2，抗磁|1，顺磁|价层成键 8 个、反键 4 个。两个简并 π* 轨道各有一个未成对电子。
+分子间作用力|色散力 · 诱导力 · 取向力 · 氢键|色散力普遍存在。极性分子间有取向作用。常见氢键要求 H 与 N、O、F 等相连，并有合适受体。|水的沸点明显高于 H₂S，主要原因是？|水分子间氢键|水分子质量更大|沸腾破坏 O–H 共价键|沸腾主要克服分子间作用力，水形成了广泛的氢键网络。
+#配位化合物|命名 · 晶体场 · 配位平衡
+内界与外界|[Co(NH₃)₆]Cl₃|方括号内为配位实体，外界有三个氯离子。氨为中性配体，中心钴为 +3，称三氯化六氨合钴(Ⅲ)。|该配合物的配位数为多少？|6|3|9|只数与中心直接配位的原子，六个氨各提供一个 N。
+多齿配体|配位数 = 各配体实际配位原子数之和|配体有可提供孤电子对的原子。乙二胺 en 常以两个氮原子配位，形成螯合环。|[Co(en)₃]³⁺ 的配体个数与配位数分别为？|3 和 6|3 和 3|6 和 6|三个双齿配体共提供 3×2=6 个配位原子。
+晶体场分裂|八面体中 t₂g 低，e_g 高|分裂能 Δ₀ 与成对能 P 竞争。对八面体 d⁴ 至 d⁷，强场倾向低自旋，弱场倾向高自旋。|八面体低自旋 d⁶ 有几个未成对电子？|0|4|2|Δ₀＞P，六个电子填满三个 t₂g 轨道，全部成对。
+配位平衡|β₂ = [ML₂]/([M][L]²) = K₁K₂|稀溶液按浓度近似。总形成常数为逐级形成常数的乘积，代入的是平衡时游离配体浓度。|β₂=10⁷，游离 L 为 0.010 mol/L，[ML₂]/[M] 为多少？|10³|10⁵|10⁹|两边乘 [L]²，得到 10⁷×(10⁻²)²=10³。
+`}
+const app=document.querySelector('main'),bar=document.querySelector('nav'),all=qs.map((_,i)=>i),wrong=()=>all.filter(i=>s[i]===0),done=ids=>ids.filter(i=>s[i]===1).length
+let s={},queue=[],pos,score,locked,mode=0,origin=-1
+try{s=JSON.parse(localStorage.chemReview1||'{}')}catch{}
+function save(){try{localStorage.chemReview1=JSON.stringify(s)}catch{document.querySelector('header small').textContent='当前无法保存进度'}}
+function tabs(){bar.innerHTML=['章节','公式','练习','错题 '+wrong().length].map((x,i)=>`<button class="${i===mode?'active':''}" onclick="go(${i})">${x}</button>`).join('')}
+function show(h,m){mode=m;tabs();app.innerHTML=h+'<footer>进度保存在当前浏览器 · 按课程考点整理的自编练习</footer>';scrollTo(0,0)}
+const num=i=>String(i+1).padStart(2,'0')
+function go(i){if(i===0)home();if(i===1)lookup();if(i===2)practice();if(i===3)errors()}
+function home(){let next=all.find(i=>s[i]!==1)??0;show(`<section><svg style="pointer-events:none" viewBox="0 0 290 260" fill="none" stroke="#8bd5bc" stroke-width="1.3"><defs><radialGradient id="g" cx=".3" cy=".25" r=".8"><stop stop-color="#efffce"/><stop offset="1" stop-color="#60bc94"/></radialGradient></defs><g transform="translate(145,130) rotate(-35)"><ellipse rx="120" ry="43"/><ellipse rx="120" ry="43" transform="rotate(60)"/><ellipse rx="120" ry="43" transform="rotate(120)"/><g fill="url(#g)"><circle r="24"/><circle cx="120" r="10"/><circle cx="-60" cy="-104" r="8"/><circle cx="-60" cy="104" r="12"/></g></g></svg><small>CHEMISTRY　/　01—11</small><h1>普通化学</h1><p>已答对 ${done(all)} / ${all.length} 题</p><button onclick="chapter(${qs[next].ch},${next})">${done(all)?'继续':'开始'}复习　→</button></section><div class=row><h2>章节目录</h2><small>11 章 · 45 个考点</small></div><div class=grid>${chapters.map(({t,f,ids},i)=>`<button class=card onclick="chapter(${i})"><div class=row><span class=num>${num(i)}</span><small>${done(ids)} / ${ids.length}　↗</small></div><h3>${t}</h3><small>${f}</small><progress value="${done(ids)}" max="${ids.length}"></progress></button>`).join('')}</div>`,0)}
+function item(id,open=false){let x=qs[id];return `<details ${open?'open':''}><summary>${x.t} ${s[id]===1?'✓':s[id]===0?'· 待重练':''}</summary><b>${x.f}</b><p>${x.n}</p><button onclick="start([${id}],${x.ch})">练一道 →</button></details>`}
+function chapter(i,id){let c=chapters[i];show(`<button onclick="home()">‹ 全部章节</button><h2>${num(i)}　${c.t}</h2><small>高松主编《普通化学》${pages[i]}</small><p>${c.f}</p><button class=go onclick="start(chapters[${i}].ids,${i})">本章练习 · ${c.ids.length} 题</button>${c.ids.map(j=>item(j,id===undefined||id===j)).join('')}${i<10?`<button onclick="chapter(${i+1})">下一章 →</button>`:''}`,0)}
+function lookup(){show('<h2>公式与概念速查</h2><input type=search placeholder="搜索考点、符号或公式，如 pH" oninput="filterCards(this.value)"><div id=results></div>',1);filterCards('')}
+function filterCards(v){let match=t=>t.toLowerCase().includes(v.trim().toLowerCase());let k='常数与单位　R=8.314 J/(mol·K) 或 kPa·L/(mol·K)，F≈96485 C/mol，NA≈6.022×10²³ mol⁻¹，p°=100 kPa。T/K=t/℃+273.15。1 kPa·L=1 J。lg 以 10 为底，ln 以 e 为底。';document.querySelector('#results').innerHTML=((match(k)?'<article>'+k+'</article>':'')+all.filter(i=>match(Object.values(qs[i]).join('')+chapters[qs[i].ch].t)).map(i=>`<article><small>${num(qs[i].ch)}　${qs[i].t}</small><div class=formula>${qs[i].f}</div><p>${qs[i].n}</p><button onclick="chapter(${qs[i].ch},${i})">回到章节</button></article>`).join(''))||'<p>没有匹配项，试试关键词。</p>'}
+function practice(){show(`<h2>随堂自测</h2><section><small>QUICK TEST</small><h2>随机练 10 题</h2><p>每题即时反馈，答错自动收录。</p><button onclick="start(shuffle(all).slice(0,10))">开始自测 →</button></section><article><h3>按章节练习</h3><select id=pick>${chapters.map((c,i)=>`<option value="${i}">${num(i)}　${c.t}</option>`).join('')}</select><p><button class=go onclick="let i=+document.querySelector('#pick').value;start(chapters[i].ids,i)">开始练习</button> <button onclick="start(shuffle(all))">全部 45 题</button></p></article>`,2)}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function errors(){show(`<h2>错题本 · ${wrong().length}</h2>`+(wrong().length?'<p>重做答对后自动移出。</p><button class=go onclick="start(wrong(),-2)">全部重练</button>'+wrong().map(i=>`<article><small>${qs[i].t}</small><p>${qs[i].q}</p><button onclick="start([${i}],-2)">重练</button></article>`).join(''):'<article>暂时没有错题。<p><button onclick="practice()">去练习 →</button></p></article>'),3)}
+function start(ids,o=-1){queue=[...ids];origin=o;score=pos=0;question()}
+function question(){locked=false;let i=queue[pos],x=qs[i];show(`<div class=row><h2>${pos+1} / ${queue.length}</h2><small>${chapters[x.ch].t}</small></div><progress value="${pos+1}" max="${queue.length}"></progress><article><h3>${x.q}</h3>${shuffle(['a','b','c']).map((k,j)=>`<button class=opt data-k="${k}" onclick="answer(this)">${'ABC'[j]}　${x[k]}</button>`).join('')}<div id=feedback></div></article>`,origin===-2?3:2)}
+function answer(b){if(locked)return;locked=true;let i=queue[pos],x=qs[i],ok=b.dataset.k==='a';s[i]=+ok;score+=+ok;save();tabs();document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.k==='a')o.classList.add('right');else if(o===b)o.classList.add('bad')});let el=document.querySelector('#feedback');el.innerHTML=`<div class=note><strong>${ok?'答对了':'正确答案　'+x.a}</strong><p>${x.e}</p></div><button class=go onclick="advance()">${pos+1===queue.length?'查看结果':'下一题 →'}</button><details><summary>复习 · ${x.t}</summary><b>${x.f}</b>${x.n}</details>`;el.querySelector('button').scrollIntoView({block:'nearest'})}
+function advance(){if(++pos<queue.length)return question();show(`<section><small>本轮答对</small><h1>${score} / ${queue.length}</h1><button onclick="start(queue,origin)">再练一次</button></section><button onclick="errors()">查看错题</button> ${origin>=0?'<button onclick="chapter(origin)">回到本章</button>':'<button onclick="home()">回到目录</button>'}`,2)}
+home()
+</script></body></html>
