@@ -3,7 +3,29 @@
 *{box-sizing:border-box}body{margin:0;background:#f7f9f8;color:#705746;font:16px/1.75 system-ui,sans-serif;overflow-wrap:anywhere}main,header,nav{width:min(960px,92%);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:19px 0;font-weight:bold}small,footer{color:#806958;font-size:13px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d8e7e3;padding:10px 15px;border-radius:13px;cursor:pointer}button:hover{border-color:#287570}nav{position:sticky;top:0;background:#f7f9f8;z-index:2;padding:8px 0}nav button{flex:1;font-size:15px;padding:8px 0;background:transparent;border:0}button.active,.go{background:#31736d;color:white}section,article,details{background:white;padding:20px;border-radius:20px;border:1px solid #d8e7e3;margin:13px 0}section{background:#d9f3ef;color:#705746;position:relative;overflow:hidden;padding:clamp(20px,4vw,40px)}section>*{position:relative}svg{position:absolute;right:-25px;top:-18px;width:min(45%,325px);opacity:.8}section small{color:#287570;letter-spacing:2px}section button{position:relative}section button{background:#86d5cc;border:none;color:#503b30;font-weight:bold}h1,h2,h3,p{margin:8px 0 14px}h1{font-size:clamp(26px,5vw,42px);letter-spacing:1px}h2{font-size:21px;margin-top:24px}h3{font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}.card{text-align:left;padding:18px;border-radius:18px}.num{font:bold 14px monospace;color:#287570;background:#e7f8f5;padding:6px;border-radius:8px}progress{width:100%;height:7px;accent-color:#65bfb9}summary{cursor:pointer;font-weight:bold}details b,.formula{display:block;background:#e7f8f5;border-radius:12px;padding:13px;margin-top:14px;color:#287570;font:600 17px/1.65 Georgia,serif;white-space:pre-wrap}input,select,.opt{width:100%;margin:5px 0;text-align:left}.right{background:#c9efe8;border-color:#65bfb9}.bad{background:#ffe6df;color:#943f32}.note{border-left:3px solid #65bfb9;padding:0 12px;margin:16px 0}footer{text-align:center;margin:36px 0 60px}button:disabled{opacity:1;cursor:default}a{color:inherit}
 
 :root{accent-color:#31736d}::selection{background:#bceae5;color:#503b30}h2,header b{color:#287570} :focus-visible{outline-color:#31736d}
-</style></head><body>
+</style></head><body><style>
+body.inStudy> :not(#studyTop):not(#studyBox):not(script):not(style){display:none!important}
+#studyBox[hidden]{display:none!important}
+#studyTop,#studyBox{width:min(94%,850px);margin:12px auto;font:16px/1.7 system-ui;color:#594437;overflow-wrap:anywhere;text-align:left}
+#studyTop,#studyBox .line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#studyTop{padding:5px;background:#deeee9;border-radius:16px}
+#studyTop button,#studyBox button,#studyBox select,#studyBox textarea{border:1px solid #d2e6df;background:#fff;color:#624a3c;cursor:pointer;padding:10px 13px;border-radius:12px;font:inherit;white-space:normal;max-width:100%;min-height:44px;margin:0;width:auto;box-shadow:none;opacity:1}
+#studyTop button{flex:1;background:transparent;border:0;font-weight:650;padding:9px 2px}
+#studyTop button[aria-pressed=true],#studyBox .accent{background:#286f67;color:white}
+#studyBox{padding-bottom:65px}#studyBox .tile,#studyBox .mint{border:1px solid #dbe9e3;border-radius:19px;background:#fffefd;padding:clamp(14px,3vw,25px);margin:14px 0}
+#studyBox .mint{background:linear-gradient(116deg,#d6f3eb,#eef7ef)}
+#studyBox h2,#studyBox h3{color:#553d2f;margin:8px 0 14px;line-height:1.5;font-size:20px}
+#studyBox h2{font-size:26px}#studyBox small{font-size:14px;color:#296a60}
+#studyBox .line{justify-content:space-between;gap:8px;margin:12px 0}
+#studyBox .filters,#studyGrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr))}
+#studyBox select,#studyBox textarea,#studyBox .option{width:100%;display:block;text-align:left;margin:8px 0}
+#studyBox textarea{cursor:text;resize:vertical}#studyBox .pre{white-space:pre-wrap}
+#studyBox details,#studyBox .explain{background:#f3f7f3;border-radius:12px;padding:11px 13px;margin:14px 0;border:0}
+#studyBox summary{cursor:pointer;color:#24635b;font-weight:600;list-style:revert}
+#studyGrid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));max-height:42vh;overflow:auto;padding:5px}
+#studyGrid button{padding:6px 0;font-size:14px}
+#studyBox .here{outline:2px solid #286f67}#studyBox .filled{background:#e5ecef}#studyBox .win{background:#cbefe1;color:#175a48}#studyBox .miss{background:#ffe1d9;color:#853a2a}
+</style><div id=studyTop><button id=studyOld aria-pressed=true onclick="studyLab.open(false)">复习区</button><button id=studyNew aria-pressed=false onclick="studyLab.open(true)">做题区</button></div><div id=studyBox hidden></div>
 <header><span>⚗　微观笔记</span><small>普通化学　/　期末复习</small></header><nav id="bar"></nav><main id="app"></main>
 <script>
 const chapters=[],qs=[],pages=['第 1 章','第 2 章','第 3 章','第 4 章','第 5 章 · p.91–100','第 6 章 · p.106–114','第 7 章 · p.123–145','第 8 章 · p.158–172','第 9 章 · p.207–217','第 10 章 · p.235–259','第 11 章 · p.280–292，配位平衡见 p.114–117']
@@ -87,4 +109,117 @@ function question(){locked=false;let i=queue[pos],x=qs[i];show(`<div class=row><
 function answer(b){if(locked)return;locked=true;let i=queue[pos],x=qs[i],ok=b.dataset.k==='a';s[i]=+ok;score+=+ok;save();tabs();document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.k==='a')o.classList.add('right');else if(o===b)o.classList.add('bad')});let el=document.querySelector('#feedback');el.innerHTML=`<div class=note><strong>${ok?'答对了':'正确答案　'+x.a}</strong><p>${x.e}</p></div><button class=go onclick="advance()">${pos+1===queue.length?'查看结果':'下一题 →'}</button><details><summary>复习 · ${x.t}</summary><b>${x.f}</b>${x.n}</details>`;el.querySelector('button').scrollIntoView({block:'nearest'})}
 function advance(){if(++pos<queue.length)return question();show(`<section><small>本轮答对</small><h1>${score} / ${queue.length}</h1><button onclick="start(queue,origin)">再练一次</button></section><button onclick="errors()">查看错题</button> ${origin>=0?'<button onclick="chapter(origin)">回到本章</button>':'<button onclick="home()">回到目录</button>'}`,2)}
 home()
+</script>
+<script>
+(()=>{
+const by=id=>document.getElementById('study'+id),box=by('Box'),db=[],key='practice-v2-chemistry',title='普通化学'
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const norm=v=>String(v).normalize('NFKC').trim().replace(/\s/g,'').replaceAll('−','-').replace(/[，。！？、,!?《》“”·]/g,'').toLowerCase()
+function add(c,t,q,a,e,h,o=[],ref='',long=false){
+ db.push({id:db.length,c,t,q,a,e,h,o,ref,long})
+}
+qs.forEach(x=>add(chapters[x.ch].t,'单选',x.q.replace('上述锌铜电池','锌铜原电池'),x.a,x.e,x.f,[x.a,x.b,x.c],x.t+' · '+pages[x.ch]+'\n'+x.n))
+const first=db.length;
+["气体与液体|计算填空|27 ℃、100 kPa 下收集到 2.4942 L 干燥理想气体。取 T=300 K，R=8.314，求物质的量（mol）。|0.1|从 pV=nRT 解出 n，并检查 L 与 kPa 能否配套。|① n=pV/(RT)。② 代入 100×2.4942/(8.314×300)。③ 得 0.100 mol。使用 27 作分母会把温标用错。","溶液|计算填空|将 5.85 g NaCl 溶于水，定容至 250 mL。M=58.5 g/mol，求浓度（mol/L）。|0.4|质量先换为物质的量，定容体积要换成 L。|① n=5.85÷58.5=0.10 mol。② V=0.250 L。③ c=n/V=0.400 mol/L。","化学热力学|计算填空|298 K 时 ΔH=−50 kJ/mol，ΔS=−100 J/(mol·K)，求 ΔG（kJ/mol）。|-20.2|把熵变先换为 kJ 单位，再算 ΔH−TΔS。|① ΔS=−0.100 kJ/(mol·K)。② TΔS=−29.8 kJ/mol。③ ΔG=−50−(−29.8)=−20.2 kJ/mol，注意负负得正。","化学反应的限度|计算填空|A(g) ⇌ B(g)，起始只有 1 mol A。平衡时 B 为 0.8 mol。按理想气体计算 K°。|4|先按系数比确定剩余 A，同温同容时分压比等于物质的量比。|① 生成 0.8 mol B，消耗等量 A。② 剩余 A 为 0.2 mol。③ K°=pB/pA=0.8/0.2=4。","酸碱电离平衡|计算填空|缓冲液含 HA 和 A⁻ 各 10 mmol，加入 5 mmol NaOH。pKa=4.76，lg 3=0.477，求 pH（两位小数）。|5.24|先让 OH⁻ 与 HA 定量反应，再用缓冲公式。|① HA 剩 5 mmol，A⁻ 增到 15 mmol。② 同一溶液可用物质的量之比。③ pH=4.76+lg(15/5)=5.237，约 5.24。","沉淀溶解平衡|计算填空|难溶盐 AB₂ 在纯水中溶解为 A²⁺ 和 2B⁻。Ksp=3.2×10⁻¹¹，求溶解度 s（以 10⁻⁴ mol/L 为单位，填系数）。|2|把两种离子的浓度分别用 s 表示，注意平方。|① [A²⁺]=s，[B⁻]=2s。② Ksp=s(2s)²=4s³。③ s³=8×10⁻¹²，故 s=2×10⁻⁴ mol/L。","电化学基础|计算填空|标准还原电势分别为 +0.80 V 和 +0.34 V，两电对组成自发原电池。求标准电动势（V）。|0.46|先判断正极，再用正极还原电势减负极还原电势。|① 较高的 +0.80 V 为正极电势。② E°=0.80−0.34=0.46 V。配平系数不能乘到电势上。","化学反应速率|计算填空|一级反应经过 24 min 后剩余 6.25%，半衰期为多少分钟？|6|将剩余比例写成 1/2 的整数次幂。|① 6.25%=1/16=(1/2)⁴。② 24 min 内经历了 4 个半衰期。③ 24÷4=6 min。","原子结构|计算填空|主量子数 n=3 的电子层最多容纳几个电子？|18|先数轨道，每个轨道最多占两个电子。|① 3s、3p、3d 分别有 1、3、5 个轨道。② 共 9 个轨道。③ 最多容纳 18 个电子。","分子结构|计算填空|某双原子分子的成键电子 8 个，反键电子 4 个，求键级。|2|从成键电子数中扣掉反键电子数，再考虑一对电子的贡献。|① 净成键电子为 8−4=4 个。② 键级=(8−4)/2=2。","配位化合物|计算填空|[Co(en)₂Cl₂]⁺ 中 en 是中性双齿配体，Cl⁻ 为单齿。求 Co 的氧化数（填数字）。|3|先作电荷守恒，不要把配位数当氧化数。|① 设氧化数为 x。② x+2×0+2×(−1)=+1。③ x=+3。配位数另算为 2×2+2=6。"].forEach(row=>{let [c,t,q,a,h,e]=row.split('|');add(c,t,q.replaceAll('\\n','\n'),a,e,h,[],'补充练习',/分析/.test(t))})
+if(title==='AI 通识')for(let x of db.slice(0,first)){
+ for(let [re,h] of [
+ [/精确率/,'先圈出模型报为阳性的样本数，用命中数除以它。'],
+ [/召回率/,'先数实际阳性样本，再看模型找回了多少。'],
+ [/卷积.*(大小|边长|尺寸|步长)/,'先加上两侧填充，再减去核宽。除以步长后向下取整，最后加 1。'],
+ [/池化/,'写出池化窗口中的所有数，再按题意选最大值或计算平均数。'],
+ [/偏置|净输入/,'逐项相乘后求和，最后加偏置。输出类别时还要看激活函数。'],
+ [/异或|XOR/,'画一个正方形，把两条对角线的端点分别标为两类。'],
+ [/KNN|近邻/,'按距离从小到大排列，先取前 K 个，再统计票数。'],
+ [/range\(/,'列出起始值，每次加上步长，达到终点就停止。'],
+ [/append/,'画出两个变量指向的列表，判断是否创建了副本。'],
+ [/代码|写函数/,'先定义输入和返回值，逐个处理元素，循环结束后统一返回。']
+ ])if(re.test(x.q)){x.h=h;break}
+}
+let mem={bad:{},flag:{},run:null},z,group='',type='',limit=10
+try{Object.assign(mem,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(mem))}catch{by('New').textContent='当前浏览器无法保存进度'}}
+function mix(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const btn=(label,action,cls='')=>'<button type="button" class="'+cls+'" onclick="studyLab.'+action+'">'+esc(label)+'</button>'
+const choices=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+' value="'+esc(x)+'">'+esc(x||'全部')+'</option>').join('')
+function pool(){return db.filter(x=>(!group||x.c===group)&&(!type||x.t===type))}
+function render(html){box.innerHTML=html;by('Top').scrollIntoView({block:'start'})}
+function open(b){
+ document.body.classList.toggle('inStudy',b);by('Box').hidden=!b
+ by('Old').setAttribute('aria-pressed',!b);by('New').setAttribute('aria-pressed',b)
+ if(b)home();else {box.innerHTML='';by('Top').scrollIntoView()}
+}
+function home(){
+ let a=pool(),r=mem.run,bad=db.filter(x=>mem.bad[x.id]),flags=db.filter(x=>mem.flag[x.id])
+ render('<div class="mint"><small>'+title+'　/　自测题库</small><h2>今天练什么？</h2>共 '+db.length+' 题 · '+db.filter(x=>!x.long).length+' 道客观题 · '+db.filter(x=>x.long).length+' 道自评题</div>'+
+ (r?'<div class="tile line">'+btn(r.end?'查看上轮结果':'继续上次练习 · '+(r.i+1)+'/'+r.ids.length,'resume()','accent')+'<small>新开一轮会替换这份答卷</small></div>':'')+
+ '<div class="tile"><h3>专项练习</h3><div class="filters">'+(title==='大学语文'?'':'<label>专题<select onchange="studyLab.filter(0,this.value)">'+choices(['',...new Set(db.map(x=>x.c))],group)+'</select></label>')+
+ '<label>题型<select onchange="studyLab.filter(1,this.value)">'+choices(['',...new Set(db.filter(x=>!group||x.c===group).map(x=>x.t))],type)+'</select></label><label>每轮题数<select onchange="studyLab.filter(2,this.value)">'+choices(['5','10','20','全部'],String(limit))+'</select></label></div><p>可练 '+a.length+' 题 · 可看提示，逐题核对</p><div class="line">'+btn('开始练习','begin(0)','accent')+btn('只练新增题 · '+(db.length-first),'begin(1)')+'</div></div>'+
+ '<div class="tile"><h3>综合自测</h3><p>按题型混合抽取 '+plan().length+' 题。交卷后查看解析，主观题单独自评。题量为练习设计。</p>'+btn('开始自测','begin(2)','accent')+'</div>'+
+ '<div class="tile"><h3>回顾</h3><div class="line">'+btn('错题重练 · '+bad.length,'begin(3)')+btn('标记题 · '+flags.length,'begin(4)')+'</div><p>新题库独立记录错题和草稿。原来的进度保留在复习区。</p></div>')
+}
+function plan(){
+ let order=[...new Set(db.map(x=>x.t))],groups=mix(order).map(t=>mix(db.filter(x=>x.t===t))),out=[]
+ for(let i=0;i<db.length&&out.length<20;i++)for(let a of groups)if(a[i]&&out.length<20&&(!a[i].long||out.filter(x=>x.long).length<5))out.push(a[i])
+ return out.sort((a,b)=>Number(a.long)-Number(b.long)||order.indexOf(a.t)-order.indexOf(b.t))
+}
+function begin(k){
+ let a=k===0?mix(pool()).slice(0,limit==='全部'?db.length:+limit):k===1?db.slice(first):k===2?plan():k===3?db.filter(x=>mem.bad[x.id]):k===4?db.filter(x=>mem.flag[x.id]):z.ids.filter(id=>z.ok[id]!==true).map(id=>db[id])
+ if(!a.length)return alert('这里暂时没有题目。')
+ if(mem.run&&!mem.run.end&&!confirm('开始新一轮会替换当前答卷，继续吗？'))return
+ z=mem.run={ids:a.map(x=>x.id),i:0,test:k===2,v:{},ok:{},opts:{},end:false}
+ a.forEach(x=>z.opts[x.id]=mix(x.o));draw()
+}
+const current=()=>db[z.ids[z.i]],has=id=>!!z.v[id]?.trim(),done=id=>z.ok[id]!=null
+function map(){
+ by('Grid').innerHTML=z.ids.map((id,i)=>btn((i+1)+(mem.flag[id]?'★':'')+(done(id)?z.ok[id]?'✓':'×':has(id)?'·':''),'jump('+i+')',(i===z.i?'here ':'')+(done(id)?z.ok[id]?'win':'miss':has(id)?'filled':''))).join('')
+ by('Status').textContent='答题卡 · 已填 '+z.ids.filter(has).length+' / '+z.ids.length+'　点题号跳转'
+}
+function match(x,v){
+ if(!v.trim())return false
+ if(x.o.length)return v===x.o[0]
+ if(x.t==='代码填空'||x.q.includes('print('))return v.replace(/\s/g,'')===x.a.replace(/\s/g,'')
+ if(x.t==='计算填空')return /^[-+]?([0-9]+(\.[0-9]*)?|\.[0-9]+)$/.test(norm(v))&&!/[,，]/.test(v)&&+norm(v)===+x.a
+ let s=norm(v)
+ return x.a.split('/').some(a=>norm(a)===s||(/^-?\d+(\.\d+)?$/.test(a)&&/^-?\d+(\.\d+)?$/.test(s)&&+a===+s))||(x.a==='0.5/½'&&s==='1/2')
+}
+function grade(id,b){z.ok[id]=b;if(b)delete mem.bad[id];else mem.bad[id]=1}
+function draw(){
+ save()
+ let x=current(),id=x.id,v=z.v[id]||'',locked=done(id)||z.end,sol=locked||z.view===id,opts=z.opts[id]
+ let h='<div class="line">'+btn('题库','home()')+'<small>'+(z.test?'综合自测':'逐题练习')+' · '+(z.i+1)+' / '+z.ids.length+'</small>'+btn(mem.flag[id]?'★ 已标记':'☆ 标记','flag()')+'</div><details><summary id=studyStatus></summary><div id=studyGrid></div></details><div class="tile"><small>'+esc(x.c===x.t?x.t:x.c+'　/　'+x.t)+'</small><h3 class="pre">'+esc(x.q)+'</h3>'
+ if(!z.test&&!sol)h+='<details><summary>没有思路？看第一步</summary><div class="pre">'+esc(x.h)+'</div></details>'
+ if(opts.length)h+=opts.map((o,i)=>'<button class="option '+(sol&&o===x.o[0]?'win':v===o?sol?'miss':'filled':'')+'" '+(locked?'disabled':'')+' aria-pressed="'+(o===v)+'" onclick="studyLab.select('+i+')">'+'ABCDEFG'[i]+'　'+esc(o)+(v===o?'　✓ 已选':'')+'</button>').join('')
+ else h+='<textarea id="studyField" aria-label="作答" rows="'+(x.long?7:2)+'" '+(locked?'readonly':'')+' placeholder="'+(x.long?'先试着写下要点，草稿会自动保存':'输入答案')+'" oninput="studyLab.input(this.value)">'+esc(v)+'</textarea>'
+ if(!sol&&!z.test)h+=btn(x.long?'对照参考答案':'核对答案','check()','accent')
+ if(sol){
+ h+='<div class="explain pre"><b>'+(x.long?'参考答案':z.ok[id]?'回答正确':'再练一次')+'</b>\n'+esc(x.a)+(x.e?'\n\n'+esc(x.e):'')+(x.ref?'\n\n'+esc(x.ref):'')+'</div>'
+ if(x.t==='默写'&&!z.ok[id]&&v){let a=norm(x.a),b=norm(v),p=0;while(p<a.length&&a[p]===b[p])p++;h+='<p>首处不同在第 '+(p+1)+' 字。你写的是「'+esc(b[p]||'缺字')+'」，此处'+(a[p]?'应为「'+esc(a[p])+'」。':'多写了字。')+'</p>'}
+ if(x.long)h+='<p>核对关键词、论证过程与例子后自评。'+(done(id)?z.ok[id]?'已掌握':'待重练':'')+'</p><div class="line">'+btn('还不会','rate(false)')+btn('已掌握','rate(true)','accent')+'</div>'
+ }
+ h+='</div><div class="line">'+(z.i?btn('上一题','jump('+(z.i-1)+')'):'')+(z.i+1<z.ids.length?btn('下一题 →','jump('+(z.i+1)+')','accent'):'')+btn(z.end?'回到结果':z.test?'交卷':'结束本轮','finish()')+'</div>'
+ render(h);map();if(sol&&!z.end)box.querySelector('.explain').scrollIntoView({block:'nearest'})
+}
+function check(){
+ let x=current()
+ if(x.long)z.view=x.id
+ else if(!has(x.id))return alert('先填一个答案，或跳到下一题。')
+ else grade(x.id,match(x,z.v[x.id]))
+ draw()
+}
+function finish(){
+ if(!z.end){
+ let n=z.ids.filter(i=>!has(i)&&!done(i)).length
+ if(!confirm('还有 '+n+' 题未填。结束后未答客观题计入错题，主观题可继续自评。确定结束？'))return
+ z.end=true
+ for(let i of z.ids)if(!done(i)&&!db[i].long)grade(i,match(db[i],z.v[i]||''))
+ }
+ result()
+}
+function result(){
+ save();let obj=z.ids.filter(i=>!db[i].long),sub=z.ids.filter(i=>db[i].long),ok=a=>a.filter(i=>z.ok[i]).length
+ render('<div class="mint"><small>本轮结果</small><h2>'+(obj.length?'客观题答对 '+ok(obj)+' / '+obj.length:'主观题自评')+'</h2>'+(sub.length?'主观题已掌握 '+ok(sub)+' / '+sub.length+' · 待自评 '+sub.filter(i=>!done(i)).length:'')+'</div><div class="line">'+btn('返回题库','home()')+(ok(z.ids)<z.ids.length?btn('重练错题及待自评题','begin(5)','accent'):'')+'</div><p>点题目查看解析或自评</p>'+z.ids.map((id,i)=>btn((i+1)+' · '+(!done(id)?'待自评':z.ok[id]?'✓':'×')+'　'+db[id].q.slice(0,52),'jump('+i+')','option '+(!done(id)?'':z.ok[id]?'win':'miss'))).join(''))
+}
+window.studyLab={open,home,begin,check,finish,filter(k,v){if(k===0){group=v;type=''}else if(k===1)type=v;else limit=v;home()},resume(){z=mem.run;z.end?result():draw()},input(v){z.v[current().id]=v;save();map()},select(i){let id=current().id;z.v[id]=z.opts[id][i];z.test?draw():check()},jump(i){z.i=i;delete z.view;draw()},flag(){let id=current().id;mem.flag[id]=!mem.flag[id];draw()},rate(b){grade(current().id,b);draw()}}
+if(location.hash==='#practice')open(true)
+})()
 </script></body></html>
